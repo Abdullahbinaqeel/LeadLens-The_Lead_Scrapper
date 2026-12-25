@@ -1,0 +1,3 @@
+# Windows scripts and built files are stored exactly as they are.
+*.cmd -text
+web/dist/** -text

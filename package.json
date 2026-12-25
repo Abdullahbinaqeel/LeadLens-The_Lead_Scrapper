@@ -1,0 +1,11 @@
+{
+  "name": "leadlens-scraper",
+  "private": true,
+  "description": "Runtime for maps_scraper.js, the LeadLens discovery engine",
+  "scripts": {
+    "scrape": "node maps_scraper.js"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}

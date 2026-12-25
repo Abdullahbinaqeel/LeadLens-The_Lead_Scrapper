@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "note": "Thresholds are heuristics, not official ranking rules (SDS 3.6). CHK-01 to CHK-10 follow SDS 3.4. CHK-11 to CHK-14 implement the Content and Design categories that SDS 3.6 names without numbering.",
+  "thresholds": {
+    "title_min": 30, "title_max": 60, "description_min": 70, "description_max": 160,
+    "alt_warn_share": 0.8, "score_pass": 90, "score_warn": 50,
+    "lcp_pass": 2.5, "lcp_warn": 4.0, "cls_pass": 0.1, "cls_warn": 0.25,
+    "words_pass": 300, "words_warn": 150
+  },
+  "checks": [
+    {"id": "CHK-01", "rule": "present", "signals": ["meta.viewport"], "categories": ["Mobile"], "missing": "fail", "label": "Mobile viewport is set"},
+    {"id": "CHK-02", "rule": "title", "signals": ["meta.title"], "categories": ["SEO"], "label": "Title is 30 to 60 characters"},
+    {"id": "CHK-03", "rule": "description", "signals": ["meta.description"], "categories": ["SEO"], "label": "Meta description is 70 to 160 characters"},
+    {"id": "CHK-04", "rule": "one_h1", "signals": ["heading.h1_count"], "categories": ["SEO"], "label": "Exactly one main heading (H1)"},
+    {"id": "CHK-05", "rule": "present", "signals": ["html.lang"], "categories": ["SEO", "Accessibility"], "missing": "fail", "label": "Page language is declared"},
+    {"id": "CHK-06", "rule": "present", "signals": ["link.canonical"], "categories": ["SEO"], "missing": "warn", "label": "Canonical link is present"},
+    {"id": "CHK-07", "rule": "alt_coverage", "signals": ["img.total", "img.missing_alt"], "categories": ["Accessibility"], "label": "Images have alternative text"},
+    {"id": "CHK-08", "rule": "score", "signals": ["perf.score"], "categories": ["Performance"], "label": "Performance score is 90 or higher"},
+    {"id": "CHK-09", "rule": "lcp", "signals": ["perf.lcp_s"], "categories": ["Performance"], "label": "Main content loads within 2.5 seconds"},
+    {"id": "CHK-10", "rule": "cls", "signals": ["perf.cls"], "categories": ["Performance"], "label": "Layout stays stable while loading"},
+    {"id": "CHK-11", "rule": "words", "signals": ["content.word_count"], "categories": ["Content"], "label": "Home page has at least 300 words"},
+    {"id": "CHK-12", "rule": "subheadings", "signals": ["heading.h2_count"], "categories": ["Content"], "label": "Content is organised with subheadings"},
+    {"id": "CHK-13", "rule": "present", "signals": ["meta.viewport"], "categories": ["Design"], "missing": "fail", "label": "Layout adapts to the screen width"},
+    {"id": "CHK-14", "rule": "legacy", "signals": ["design.legacy_tags"], "categories": ["Design"], "label": "No outdated layout markup"}
+  ],
+  "categories": ["Mobile", "SEO", "Performance", "Accessibility", "Content", "Design"]
+}
