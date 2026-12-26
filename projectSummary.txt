@@ -1,0 +1,25 @@
+Project summary
+
+Title: Automated Business Lead Data Collection from Google Maps
+
+What it does: You give it a business niche (for example, medspas) and a list of cities. It searches each city on Google Maps and collects every listing it finds. It then opens each business’s own page to read its phone number and website, and saves one CSV per city.
+
+Features
+
+Multi-city batch runs. One run handles several cities in a row, with a separate CSV for each.
+Reliable end-of-list detection. The scroll stops when the listing count stops growing, not just when Google shows an end message, which can be wrong.
+Accurate per-business data. Each listing loads in its own fresh tab, so one business’s phone number can’t leak into another’s row.
+Built-in data checks. Rows are flagged in the CSV if a phone number repeats across businesses or the opened page doesn’t match the expected business.
+Human-like pacing. Delays are randomized, with a longer break every 25 listings.
+Block recovery. It detects Google’s CAPTCHA or “unusual traffic” page, waits 4 to 7 minutes, and retries once instead of hammering a blocked session.
+Clean output. The CSV has only name, address, phone, website, Maps link and the flag column, and it opens correctly in Excel.
+Run summary. At the end it prints listings found, how many have phones, how many are flagged, and the total time.
+
+Technology: Node.js and Playwright for browser automation, with a CSV file writer.
+
+Known limitations (worth mentioning, it shows you understand the problem):
+
+Google Maps caps any single search at about 120 results.
+Some businesses don’t list a phone number on Maps.
+Google occasionally changes its page structure, which means the selectors need a small update.
+Automated access to Google Maps goes against Google’s Terms of Service. If your sir asks, say it was built for learning and used at low volume on public business data.
